@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido de Artes</title>
+<style>
+  /* Gradiente de fundo */
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff7ecb, #9b59b6);
+    padding: 20px;
+    color: #fff;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+
+  h2 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .section {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+  }
+
+  .section:hover {
+    transform: translateY(-5px);
+  }
+
+  input[type="text"], input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    background: rgba(255,255,255,0.8);
+    color: #333;
+  }
+
+  button {
+    background: linear-gradient(45deg, #ff7ecb, #9b59b6);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .preco {
+    text-align: center;
+    font-size: 1.8em;
+    margin-top: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+
+  label {
+    font-weight: bold;
+  }
+
+  input[type="checkbox"] {
+    transform: scale(1.3);
+    margin-right: 10px;
+    cursor: pointer;
+  }
+
+  /* Scroll suave nas seções */
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+</head>
+<body>
+
+<h1>✨ Pedido de Artes ✨</h1>
+
+<div class="section">
+  <h2>ℹ️ Informações iniciais</h2>
+  <label>Nome:</label>
+  <input type="text" id="nome" placeholder="Qual é o seu nome?">
+  
+  <label>WhatsApp:</label>
+  <input type="tel" id="whatsapp" placeholder="Seu número de WhatsApp">
+</div>
+
+<div class="section">
+  <h2>📝 Outras informações do canal/vídeo</h2>
+  <label>Nome do canal ou página:</label>
+  <input type="text" id="nomeCanal" placeholder="Qual é o nome do seu canal?">
+
+  <label>Tema principal do canal ou conteúdo:</label>
+  <input type="text" id="temaCanal" placeholder="Ex: jogos, receitas, lifestyle...">
+</div>
+
+<!-- Seção Banner -->
+<div class="section">
+  <h2>🎨 Banner - R$40</h2>
+  <button type="button" onclick="toggle('bannerDetails')">Ver detalhes do banner</button>
+  <div id="bannerDetails" class="hidden">
+    <label>Tema do Banner:</label>
+    <input type="text" id="temaBanner">
+    <label>Texto Principal:</label>
+    <input type="text" id="textoBanner">
+    <label>Imagens ou Logos:</label>
+    <input type="text" id="imagensBanner">
+    <label>Cores e Estilo:</label>
+    <input type="text" id="coresBanner">
+    <label>Tamanho ou dimensões:</label>
+    <input type="text" id="tamanhoBanner">
+    <div>
+      <input type="checkbox" id="checkBanner" onchange="calcularPreco()"> Selecionar Banner
+    </div>
+  </div>
+</div>
+
+<!-- Seção Thumbnail -->
+<div class="section">
+  <h2>🎬 Thumbnail - R$40</h2>
+  <button type="button" onclick="toggle('thumbDetails')">Ver detalhes da thumbnail</button>
+  <div id="thumbDetails" class="hidden">
+    <label>Tema do Vídeo:</label>
+    <input type="text" id="temaThumb">
+    <label>Texto na Thumbnail:</label>
+    <input type="text" id="textoThumb">
+    <label>Imagens ou Personagens:</label>
+    <input type="text" id="imagensThumb">
+    <label>Estilo e Cores:</label>
+    <input type="text" id="estiloThumb">
+    <label>Formato ou dimensão:</label>
+    <input type="text" id="tamanhoThumb">
+    <div>
+      <input type="checkbox" id="checkThumb" onchange="calcularPreco()"> Selecionar Thumbnail
+    </div>
+  </div>
+</div>
+
+<!-- Seção Capa de Canal -->
+<div class="section">
+  <h2>📺 Capa de Canal - R$40</h2>
+  <button type="button" onclick="toggle('capaCanalDetails')">Ver detalhes da capa de canal</button>
+  <div id="capaCanalDetails" class="hidden">
+    <label>Nome do Canal:</label>
+    <input type="text" id="nomeCapaCanal">
+    <label>Logo ou mascote:</label>
+    <input type="text" id="logoCapaCanal">
+    <label>Estilo visual:</label>
+    <input type="text" id="estiloCapaCanal">
+    <label>Cores preferidas:</label>
+    <input type="text" id="coresCapaCanal">
+    <label>Slogan ou frase opcional:</label>
+    <input type="text" id="sloganCapaCanal">
+    <div>
+      <input type="checkbox" id="checkCapaCanal" onchange="calcularPreco()"> Selecionar Capa de Canal
+    </div>
+  </div>
+</div>
+
+<div class="preco">💰 Preço Total: R$<span id="preco">0</span></div>
+
+<div style="text-align:center; margin-top:20px;">
+  <button onclick="enviarWhatsApp()">Enviar pedido para WhatsApp</button>
+</div>
+
+<script>
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('hidden');
+}
+
+// Calcula o preço com desconto
+function calcularPreco() {
+  let total = 0;
+  const banner = document.getElementById('checkBanner').checked;
+  const thumb = document.getElementById('checkThumb').checked;
+  const capa = document.getElementById('checkCapaCanal').checked;
+
+  let count = 0;
+  if (banner) { total += 40; count++; }
+  if (thumb) { total += 40; count++; }
+  if (capa) { total += 40; count++; }
+
+  // Aplicar descontos
+  if (count === 2) total -= 10;
+  if (count === 3) total -= 30;
+
+  document.getElementById('preco').innerText = total;
+}
+
+// Enviar pedido para WhatsApp
+function enviarWhatsApp() {
+  const nome = document.getElementById('nome').value;
+  const whatsapp = document.getElementById('whatsapp').value;
+  const nomeCanal = document.getElementById('nomeCanal').value;
+  const temaCanal = document.getElementById('temaCanal').value;
+
+  let mensagem = `📋 Pedido de Artes\n\nNome: ${nome}\nWhatsApp: ${whatsapp}\nCanal/Página: ${nomeCanal}\nTema: ${temaCanal}\n\n`;
+
+  if (document.getElementById('checkBanner').checked) {
+    const temaBanner = document.getElementById('temaBanner').value;
+    const textoBanner = document.getElementById('textoBanner').value;
+    const imagensBanner = document.getElementById('imagensBanner').value;
+    const coresBanner = document.getElementById('coresBanner').value;
+    const tamanhoBanner = document.getElementById('tamanhoBanner').value;
+    mensagem += `🎨 Banner:\nTema: ${temaBanner}\nTexto: ${textoBanner}\nImagens/Logos: ${imagensBanner}\nCores/Estilo: ${coresBanner}\nTamanho: ${tamanhoBanner}\n\n`;
+  }
+
+  if (document.getElementById('checkThumb').checked) {
+    const temaThumb = document.getElementById('temaThumb').value;
+    const textoThumb = document.getElementById('textoThumb').value;
+    const imagensThumb = document.getElementById('imagensThumb').value;
+    const estiloThumb = document.getElementById('estiloThumb').value;
+    const tamanhoThumb = document.getElementById('tamanhoThumb').value;
+    mensagem += `🎬 Thumbnail:\nTema: ${temaThumb}\nTexto: ${textoThumb}\nImagens/Personagens: ${imagensThumb}\nEstilo/Cores: ${estiloThumb}\nTamanho: ${tamanhoThumb}\n\n`;
+  }
+
+  if (document.getElementById('checkCapaCanal').checked) {
+    const nomeCapa = document.getElementById('nomeCapaCanal').value;
+    const logo = document.getElementById('logoCapaCanal').value;
+    const estiloCapa = document.getElementById('estiloCapaCanal').value;
+    const coresCapa = document.getElementById('coresCapaCanal').value;
+    const slogan = document.getElementById('sloganCapaCanal').value;
+    mensagem += `📺 Capa de Canal:\nNome: ${nomeCapa}\nLogo/Mascote: ${logo}\nEstilo: ${estiloCapa}\nCores: ${coresCapa}\nSlogan: ${slogan}\n\n`;
+  }
+
+  const preco = document.getElementById('preco').innerText;
+  mensagem += `💰 Total: R$${preco}`;
+
+  const url = `https://wa.me/5521978046832?text=${encodeURIComponent(mensagem)}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
